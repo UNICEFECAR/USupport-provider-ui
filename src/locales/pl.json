@@ -329,7 +329,8 @@
       "FAQ_button_label": "Najczęściej zadawane pytania",
       "terms_of_use": "Regulamin",
       "cookie_policy": "Polityka plików cookie",
-      "user_guide": "Instrukcja platformy"
+      "user_guide": "Instrukcja platformy",
+      "watch_welcome_video": "Obejrzyj film powitalny"
     },
     "activity-history": {
       "activity_history_heading": "Historia aktywności",
@@ -699,6 +700,62 @@
       "textarea_placeholder": "Zostaw swój komentarz tutaj",
       "button_label": "Wyślij ocenę",
       "success": "Twoja ocena została wysłana. "
+    },
+    "dashboard-intro-guide": {
+      "intro": "Pokażemy ci, jak tu wszystko działa. Krótka wycieczka po 5 rzeczach, z których jako specjalista korzystasz najczęściej. Zajmie mniej niż minutę.",
+      "welcome": "Witamy w uSupport",
+      "start": "Zacznij wycieczkę",
+      "skip": "Pomiń na razie",
+      "skip_tour": "Pomiń wycieczkę",
+      "back": "Wstecz",
+      "next": "Dalej",
+      "progress": "{{current}} z {{total}}",
+      "getting_started": "Na start",
+      "schedule": {
+        "title": "Ustal swoją dostępność",
+        "text": "Kliknij dzień, aby otworzyć godziny, które klienci mogą zarezerwować, albo dodaj tygodniowy szablon stałego grafiku."
+      },
+      "consultations": {
+        "title": "Twoje nadchodzące sesje",
+        "text": "Dołącz do sesji, gdy się zacznie, najpierw sprawdź dźwięk i kamerę albo zaproponuj inny czas, jeśli plany się zmienią."
+      },
+      "clients": {
+        "title": "Twoi klienci i historia",
+        "text": "Klienci to wszyscy, z którymi pracujesz. Historia aktywności zachowuje każdą minioną sesję i jej czat."
+      },
+      "questions": {
+        "title": "Odpowiadaj na pytania, dołączaj do kampanii",
+        "text": "W Moje Q&A odpowiadasz na anonimowe pytania klientów. Kampanie pokazują programy, w których możesz wziąć udział."
+      },
+      "profile": {
+        "title": "Twój profil, raporty i ustawienia",
+        "text": "Edytuj dane, które widzą klienci, ustaw przypomnienia i eksportuj raporty. Film powitalny i inne krótkie przewodniki są zawsze w tym menu."
+      },
+      "finish_tour": "Zakończ wycieczkę",
+      "finished": "Gotowe!",
+      "finished_text": "Gdy będziesz potrzebować pomocy, szukaj przycisków ze znakiem zapytania. Otwierają krótkie filmy na każdej stronie.",
+      "go_to_dashboard": "Przejdź do pulpitu",
+      "prefer_video": "Wolisz film? Obejrzyj film powitalny",
+      "watch_welcome_video": "Obejrzyj film powitalny"
+    },
+    "tutorial-video": {
+      "wellbeing": "Dla specjalistów",
+      "cover": "Krótki spacer po twoim pulpicie.",
+      "done": "Gotowe",
+      "play": "Odtwórz samouczek",
+      "close": "Zamknij",
+      "label": "Zobacz, jak to działa",
+      "getting-started-tour": "Zobacz, jak się tu odnaleźć",
+      "schedule-availability": "Zobacz, jak otworzyć terminy",
+      "upcoming-consultations": "Zobacz, jak dołączyć do sesji",
+      "clients": "Zobacz, jak działa strona Klienci",
+      "activity-history": "Zobacz, jak wrócić do swoich sesji",
+      "campaigns": "Zobacz, jak dołączyć do kampanii",
+      "answer-questions": "Zobacz, jak odpowiadać na pytania",
+      "reports": "Zobacz, jak wyeksportować raporty",
+      "your-profile": "Zobacz, jak ustawić swój profil",
+      "notifications": "Zobacz, jak dostawać od nas wiadomości po swojemu",
+      "contact-us": "Zobacz, jak powiedzieć nam, co się stało"
     }
   },
   "pages": {

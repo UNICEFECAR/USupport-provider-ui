@@ -75,6 +75,7 @@ export const ActivityHistory = () => {
 
   return (
     <Page
+      tutorialKey="activity-history"
       classes="page__activity-history"
       showNavbar
       showFooter

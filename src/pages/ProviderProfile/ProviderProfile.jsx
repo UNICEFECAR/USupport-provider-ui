@@ -29,6 +29,7 @@ export const ProviderProfile = () => {
 
   return (
     <Page
+      tutorialKey="your-profile"
       classes="page__provider-profile"
       heading={t("heading")}
       subheading={t("subheading")}

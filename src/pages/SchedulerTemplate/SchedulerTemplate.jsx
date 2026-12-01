@@ -21,6 +21,7 @@ export const SchedulerTemplate = () => {
   const handleGoBack = () => navigate(-1);
   return (
     <Page
+      tutorialKey="schedule-availability"
       heading={t("heading")}
       subheading={t("subheading")}
       classes="page__scheduler-template"

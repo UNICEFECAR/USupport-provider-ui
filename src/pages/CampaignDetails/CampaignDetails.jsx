@@ -53,6 +53,7 @@ export const CampaignDetails = () => {
 
   return (
     <Page
+      tutorialKey="campaigns"
       classes="page__campaign-details"
       headingImage={
         campaignData?.sponsorImage

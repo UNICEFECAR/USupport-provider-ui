@@ -50,6 +50,7 @@ export const AddCampaignAvailability = () => {
 
   return (
     <Page
+      tutorialKey="campaigns"
       classes="page__add-campaign-availability"
       handleGoBack={() => navigate(-1)}
       headingImage={
