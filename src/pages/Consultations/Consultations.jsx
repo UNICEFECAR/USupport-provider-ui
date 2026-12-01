@@ -35,6 +35,7 @@ export const Consultations = () => {
 
   return (
     <Page
+      tutorialKey="upcoming-consultations"
       classes="page__consultations"
       showNavbar={true}
       showFooter={true}

@@ -30,6 +30,7 @@ import {
 import classNames from "classnames";
 
 import { NotificationMenu } from "./NotificationMenu";
+import { TutorialSticky } from "./TutorialSticky";
 
 import "./page.scss";
 
@@ -51,6 +52,9 @@ export const Page = ({
   subheading,
   headingButton,
   headingImage,
+  tutorialKey,
+  tutorialKeys,
+  onTutorialClose,
   classes,
   children,
   darkBackground = false,
@@ -153,6 +157,7 @@ export const Page = ({
         localName: x.local_name,
         hasNormalSlots: x.has_normal_slots,
         has30MinSlots: x.has_30_min_slots,
+        userGuidesActive: x.user_guides_active,
       };
 
       return countryObject;
@@ -245,11 +250,23 @@ export const Page = ({
       : providerData.nickname || providerData.name || ""
     : "";
 
+  const isUserGuidesActive = selectedCountry?.userGuidesActive === true;
+  const canReplayGuide =
+    isNavbarShown === true && isLoggedIn === true && isUserGuidesActive;
   const pages = [
     { name: t("page_1"), url: "/dashboard", exact: true, icon: "home" },
-    { name: t("page_3"), url: "/activity-history", icon: "document" },
+    {
+      name: t("page_3"),
+      url: "/activity-history",
+      icon: "document",
+    },
     // { name: t("page_4"), url: "/consultations", icon: "two-people" },
-    { name: t("page_5"), url: "/clients", icon: "three-people" },
+    {
+      name: t("page_5"),
+      url: "/clients",
+      icon: "three-people",
+      guideTarget: "clients",
+    },
     // !IS_KZ ? { name: t("page_6"), url: "/campaigns", icon: "campaign" },
     // { name: t("page_7"), url: "/my-qa" },
   ];
@@ -260,7 +277,12 @@ export const Page = ({
       icon: "payment-history",
     });
   }
-  pages.push({ name: t("page_7"), url: "/my-qa", icon: "info" });
+  pages.push({
+    name: t("page_7"),
+    url: "/my-qa",
+    icon: "info",
+    guideTarget: "questions",
+  });
 
   const gitBookBase = import.meta.env.VITE_GIT_BOOK_URL;
   const providerUserGuideHref = gitBookBase
@@ -276,6 +298,16 @@ export const Page = ({
   };
 
   const otherMenuPages = [
+    ...(canReplayGuide
+      ? [
+          {
+            name: tNav("watch_welcome_video"),
+            url: "/dashboard",
+            icon: "info",
+            navigationState: { replayIntroGuide: true },
+          },
+        ]
+      : []),
     {
       name: tNav("reports_button_label"),
       url: "/reports",
@@ -487,6 +519,11 @@ export const Page = ({
         )}
         {children}
       </div>
+      <TutorialSticky
+        tutorialKey={tutorialKey}
+        tutorialKeys={tutorialKeys}
+        onClose={onTutorialClose}
+      />
       {showEmergencyButton && (
         <CircleIconButton
           iconName="phone-emergency"
@@ -563,6 +600,21 @@ Page.propTypes = {
    * Heading button
    */
   headingButton: PropTypes.node,
+
+  /**
+   * CMS tutorial opened by the corner button
+   */
+  tutorialKey: PropTypes.string,
+
+  /**
+   * Several tutorials shown as one stack of corner buttons
+   */
+  tutorialKeys: PropTypes.arrayOf(PropTypes.string),
+
+  /**
+   * Called after a corner tutorial closes
+   */
+  onTutorialClose: PropTypes.func,
 
   /**
    * Custom handler for the go-back control (defaults to history back)

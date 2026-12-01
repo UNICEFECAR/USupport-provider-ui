@@ -28,6 +28,7 @@ export const Campaigns = () => {
 
   return (
     <Page
+      tutorialKey="campaigns"
       heading={t("heading")}
       showGoBackArrow={false}
       classes="page__campaigns"

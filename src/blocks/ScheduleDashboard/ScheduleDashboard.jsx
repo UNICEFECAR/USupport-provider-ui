@@ -179,7 +179,7 @@ export const ScheduleDashboard = ({
             </article>
           </div>
 
-          <div className="schedule-dashboard__calendar">
+          <div className="schedule-dashboard__calendar" data-intro-guide="schedule">
             <Scheduler
               variant="overview"
               defaultPeriod="month"
@@ -189,7 +189,7 @@ export const ScheduleDashboard = ({
           </div>
         </div>
 
-        <aside className="schedule-dashboard__sidebar">
+        <aside className="schedule-dashboard__sidebar" data-intro-guide="consultations">
           <h3 className="schedule-dashboard__sidebar-title">
             {t("upcoming_consultations")}
           </h3>

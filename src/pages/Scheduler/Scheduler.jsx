@@ -28,7 +28,11 @@ export const Scheduler = () => {
   };
 
   return (
-    <Page showGoBackArrow={false} classes="page__scheduler">
+    <Page
+      tutorialKey="schedule-availability"
+      showGoBackArrow={false}
+      classes="page__scheduler"
+    >
       <SchedulerBlock
         openJoinConsultation={handleJoinConsultation}
         openCancelConsultation={handleOpenCancelConsultation}

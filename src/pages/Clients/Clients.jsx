@@ -119,6 +119,7 @@ export const Clients = () => {
 
   return (
     <Page
+      tutorialKey="clients"
       classes="page__clients"
       showNavbar
       showFooter

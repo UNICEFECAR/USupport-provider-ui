@@ -41,6 +41,7 @@ export const EditProfileDetails = () => {
 
   return (
     <Page
+      tutorialKey="your-profile"
       classes="page__edit-profile-details"
       heading={t("heading")}
       subheading={t("subheading")}

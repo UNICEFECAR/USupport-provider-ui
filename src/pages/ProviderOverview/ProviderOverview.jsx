@@ -38,6 +38,7 @@ export const ProviderOverview = () => {
 
   return (
     <Page
+      tutorialKey="your-profile"
       classes="page__provider-overview"
       heading={t("heading")}
       subheading={t("subheading")}

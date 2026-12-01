@@ -133,6 +133,59 @@
     text-align: left;
   }
 
+  &__tutorial-sticky {
+    --tutorial-fab-size: 5.2rem;
+
+    position: fixed;
+    z-index: $z_index_emergency_button;
+    bottom: 5vh;
+    left: $spacing_1_6;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing_1_6;
+
+    @media screen and (min-width: $screen-md) {
+      left: $spacing_8_0;
+    }
+
+    &--front {
+      z-index: $z_index_backdrop + 1;
+    }
+
+    button.tutorial-video__trigger {
+      --tutorial-trigger-size: var(--tutorial-fab-size);
+      max-width: none;
+      background-color: #ffffff;
+      box-shadow: $shadow_2;
+      grid-template-columns: var(--tutorial-trigger-inner-size) max-content;
+    }
+
+    .theme-highContrast & button.tutorial-video__trigger {
+      background-color: #23272a;
+      box-shadow: none;
+    }
+
+    .tutorial-video__label {
+      interpolate-size: allow-keywords;
+      max-width: 0;
+      transition: max-width 180ms ease;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    button.tutorial-video__trigger:hover .tutorial-video__label,
+    button.tutorial-video__trigger:focus-visible .tutorial-video__label {
+      max-width: max-content;
+    }
+
+    .tutorial-video__question {
+      font-size: 2.6rem;
+    }
+  }
+
   &__emergency-button {
     bottom: 5vh;
     position: fixed;
