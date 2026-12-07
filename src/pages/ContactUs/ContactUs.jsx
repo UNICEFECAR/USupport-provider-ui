@@ -19,6 +19,7 @@ export const ContactUs = () => {
 
   return (
     <Page
+      tutorialKey="contact-us"
       classes="page__contact-us"
       heading={t("heading")}
       subheading={t("subheading")}

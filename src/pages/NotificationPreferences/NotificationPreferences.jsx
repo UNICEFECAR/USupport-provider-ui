@@ -24,6 +24,7 @@ export const NotificationPreferencesPage = () => {
 
   return (
     <Page
+      tutorialKey="notifications"
       heading={t("heading")}
       subheading={t("subheading")}
       classes="page__notification-preferences"

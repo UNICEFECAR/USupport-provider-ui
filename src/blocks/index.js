@@ -2,6 +2,7 @@ export * from "./ContactUs";
 export * from "./NotificationPreferences";
 export * from "./Login";
 export * from "./Page";
+export * from "./DashboardIntroGuide";
 export * from "./PrivacyPolicy";
 export * from "./FAQ";
 export * from "./Welcome";

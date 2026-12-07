@@ -18,6 +18,7 @@ export const Reports = () => {
   const navigate = useNavigate();
   return (
     <Page
+      tutorialKey="reports"
       handleGoBack={() => navigate(-1)}
       heading={t("heading")}
       classes="page__reports"

@@ -329,7 +329,8 @@
       "FAQ_button_label": "FAQ",
       "terms_of_use": "Terms of use",
       "cookie_policy": "Cookie Policy",
-      "user_guide": "Platform usage"
+      "user_guide": "Platform usage",
+      "watch_welcome_video": "Watch the welcome video"
     },
     "activity-history": {
       "activity_history_heading": "Activity history",
@@ -695,6 +696,62 @@
       "textarea_placeholder": "Leave your comment here",
       "button_label": "Send the rating",
       "success": "Rating sent successfully"
+    },
+    "dashboard-intro-guide": {
+      "intro": "Let us show you around. A quick tour of the 5 things you'll use most as a specialist, in under a minute.",
+      "welcome": "Welcome to uSupport",
+      "start": "Start tour",
+      "skip": "Skip for now",
+      "skip_tour": "Skip tour",
+      "back": "Back",
+      "next": "Next",
+      "progress": "{{current}} of {{total}}",
+      "getting_started": "Getting started",
+      "schedule": {
+        "title": "Set your availability",
+        "text": "Click a day to open times clients can book, or add a weekly template for a regular schedule."
+      },
+      "consultations": {
+        "title": "Your upcoming sessions",
+        "text": "Join a session when it starts, test your audio and camera first, or suggest a new time if plans change."
+      },
+      "clients": {
+        "title": "Your clients and history",
+        "text": "Clients lists everyone you work with. Activity history keeps every past session and its chat."
+      },
+      "questions": {
+        "title": "Answer questions, join campaigns",
+        "text": "In My Q&A, reply to anonymous questions from clients. Campaigns shows the programmes you can take part in."
+      },
+      "profile": {
+        "title": "Your profile, reports and settings",
+        "text": "Edit the details clients see, set your reminders and export reports. The welcome video and other short guides are always in this menu."
+      },
+      "finish_tour": "Finish tour",
+      "finished": "You're all set!",
+      "finished_text": "Whenever you need a hand, look for the question-mark buttons on each page for short video guides.",
+      "go_to_dashboard": "Go to my dashboard",
+      "prefer_video": "Prefer a video? Watch the welcome video",
+      "watch_welcome_video": "Watch the welcome video"
+    },
+    "tutorial-video": {
+      "wellbeing": "For specialists",
+      "cover": "A short look around your dashboard.",
+      "done": "Done",
+      "play": "Play tutorial",
+      "close": "Close",
+      "label": "See how this works",
+      "getting-started-tour": "See how to find your way around",
+      "schedule-availability": "See how to open time slots",
+      "upcoming-consultations": "See how joining a session works",
+      "clients": "See how the Clients page works",
+      "activity-history": "See how to look back on your sessions",
+      "campaigns": "See how to join a campaign",
+      "answer-questions": "See how answering questions works",
+      "reports": "See how to export your reports",
+      "your-profile": "See how to make your profile yours",
+      "notifications": "See how to hear from us, your way",
+      "contact-us": "See how to tell us what happened"
     }
   },
   "pages": {

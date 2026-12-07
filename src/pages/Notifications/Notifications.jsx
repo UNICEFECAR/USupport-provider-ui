@@ -140,6 +140,7 @@ export const Notifications = () => {
 
   return (
     <Page
+      tutorialKey="notifications"
       classes="page__notifications"
       showGoBackArrow={false}
       heading={t("heading")}

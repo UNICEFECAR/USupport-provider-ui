@@ -67,6 +67,7 @@ export const CustomersQA = () => {
 
   return (
     <Page
+      tutorialKey="answer-questions"
       classes="page__customers-qa"
       showNavbar={true}
       showFooter={true}

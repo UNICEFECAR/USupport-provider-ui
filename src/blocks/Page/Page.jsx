@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useContext } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { useNavigate, NavLink, Link } from "react-router-dom";
+import { useNavigate, NavLink, Link, useLocation } from "react-router-dom";
 import {
   Navbar,
   CircleIconButton,
@@ -20,6 +20,7 @@ import {
   getCountryFromTimezone,
   replaceLanguageInUrl,
   getLanguageFromUrl,
+  ThemeContext,
 } from "@USupport-components-library/utils";
 import {
   useIsLoggedIn,
@@ -30,6 +31,7 @@ import {
 import classNames from "classnames";
 
 import { NotificationMenu } from "./NotificationMenu";
+import { TutorialSticky } from "./TutorialSticky";
 
 import "./page.scss";
 
@@ -51,6 +53,9 @@ export const Page = ({
   subheading,
   headingButton,
   headingImage,
+  tutorialKey,
+  tutorialKeys,
+  onTutorialClose,
   classes,
   children,
   darkBackground = false,
@@ -60,7 +65,9 @@ export const Page = ({
   }, []);
 
   const navigateTo = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
+  const { theme, setTheme } = useContext(ThemeContext);
   const { t, i18n } = useTranslation("blocks", { keyPrefix: "page" });
   const { t: tNav } = useTranslation("blocks", {
     keyPrefix: "provider-profile",
@@ -153,6 +160,7 @@ export const Page = ({
         localName: x.local_name,
         hasNormalSlots: x.has_normal_slots,
         has30MinSlots: x.has_30_min_slots,
+        userGuidesActive: x.user_guides_active,
       };
 
       return countryObject;
@@ -245,11 +253,23 @@ export const Page = ({
       : providerData.nickname || providerData.name || ""
     : "";
 
+  const isUserGuidesActive = selectedCountry?.userGuidesActive === true;
+  const canReplayGuide =
+    isNavbarShown === true && isLoggedIn === true && isUserGuidesActive;
   const pages = [
     { name: t("page_1"), url: "/dashboard", exact: true, icon: "home" },
-    { name: t("page_3"), url: "/activity-history", icon: "document" },
+    {
+      name: t("page_3"),
+      url: "/activity-history",
+      icon: "document",
+    },
     // { name: t("page_4"), url: "/consultations", icon: "two-people" },
-    { name: t("page_5"), url: "/clients", icon: "three-people" },
+    {
+      name: t("page_5"),
+      url: "/clients",
+      icon: "three-people",
+      guideTarget: "clients",
+    },
     // !IS_KZ ? { name: t("page_6"), url: "/campaigns", icon: "campaign" },
     // { name: t("page_7"), url: "/my-qa" },
   ];
@@ -260,7 +280,12 @@ export const Page = ({
       icon: "payment-history",
     });
   }
-  pages.push({ name: t("page_7"), url: "/my-qa", icon: "info" });
+  pages.push({
+    name: t("page_7"),
+    url: "/my-qa",
+    icon: "info",
+    guideTarget: "questions",
+  });
 
   const gitBookBase = import.meta.env.VITE_GIT_BOOK_URL;
   const providerUserGuideHref = gitBookBase
@@ -276,6 +301,16 @@ export const Page = ({
   };
 
   const otherMenuPages = [
+    ...(canReplayGuide
+      ? [
+          {
+            name: tNav("watch_welcome_video"),
+            url: "/dashboard",
+            icon: "info",
+            navigationState: { replayIntroGuide: true },
+          },
+        ]
+      : []),
     {
       name: tNav("reports_button_label"),
       url: "/reports",
@@ -402,6 +437,27 @@ export const Page = ({
     validatePlatformPasswordMutation.mutate(value);
   };
 
+  const toggleTheme = () => {
+    if (theme === "light") {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  };
+
+  const themeButton = () => {
+    if (location.pathname.includes("jitsi")) return null;
+    return (
+      <Icon
+        name={theme === "light" ? "dark-mode-switch" : "light-mode"}
+        size="lg"
+        color={theme === "highContrast" ? "#ffff00" : "#ffffff"}
+        classes="page__theme-button"
+        onClick={toggleTheme}
+      />
+    );
+  };
+
   return (
     <>
       <PasswordModal
@@ -487,6 +543,12 @@ export const Page = ({
         )}
         {children}
       </div>
+      <TutorialSticky
+        tutorialKey={tutorialKey}
+        tutorialKeys={tutorialKeys}
+        onClose={onTutorialClose}
+      />
+      {themeButton()}
       {showEmergencyButton && (
         <CircleIconButton
           iconName="phone-emergency"
@@ -563,6 +625,21 @@ Page.propTypes = {
    * Heading button
    */
   headingButton: PropTypes.node,
+
+  /**
+   * CMS tutorial opened by the corner button
+   */
+  tutorialKey: PropTypes.string,
+
+  /**
+   * Several tutorials shown as one stack of corner buttons
+   */
+  tutorialKeys: PropTypes.arrayOf(PropTypes.string),
+
+  /**
+   * Called after a corner tutorial closes
+   */
+  onTutorialClose: PropTypes.func,
 
   /**
    * Custom handler for the go-back control (defaults to history back)
