@@ -1,19 +1,8 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useContext } from "react";
 
-/**
- * Countries are loaded by Page. This reads that cache so a guide can
- * stay hidden until the selected country turns tutorials on.
- */
+import { RootContext } from "#routes";
+
 export const useGetIsUserGuidesActive = () => {
-  const queryClient = useQueryClient();
-  const { data: countries } = useQuery(
-    ["countries"],
-    () => queryClient.getQueryData(["countries"]) || null,
-    { enabled: false },
-  );
-  const country = localStorage.getItem("country");
-
-  return (
-    countries?.find((item) => item.value === country)?.userGuidesActive === true
-  );
+  const { selectedCountry } = useContext(RootContext);
+  return selectedCountry?.userGuidesActive === true;
 };
