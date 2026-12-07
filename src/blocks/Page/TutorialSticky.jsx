@@ -10,7 +10,7 @@ import { useGetIsUserGuidesActive } from "#hooks";
 /**
  * TutorialSticky
  *
- * Page-level tutorial button, fixed at the bottom-left corner.
+ * Page-level tutorial button, fixed above the dark/light control.
  */
 export const TutorialSticky = ({
   tutorialKey,
