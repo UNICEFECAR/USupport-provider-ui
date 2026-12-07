@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useContext } from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
-import { useNavigate, NavLink, Link } from "react-router-dom";
+import { useNavigate, NavLink, Link, useLocation } from "react-router-dom";
 import {
   Navbar,
   CircleIconButton,
@@ -20,6 +20,7 @@ import {
   getCountryFromTimezone,
   replaceLanguageInUrl,
   getLanguageFromUrl,
+  ThemeContext,
 } from "@USupport-components-library/utils";
 import {
   useIsLoggedIn,
@@ -64,7 +65,9 @@ export const Page = ({
   }, []);
 
   const navigateTo = useNavigate();
+  const location = useLocation();
   const queryClient = useQueryClient();
+  const { theme, setTheme } = useContext(ThemeContext);
   const { t, i18n } = useTranslation("blocks", { keyPrefix: "page" });
   const { t: tNav } = useTranslation("blocks", {
     keyPrefix: "provider-profile",
@@ -434,6 +437,27 @@ export const Page = ({
     validatePlatformPasswordMutation.mutate(value);
   };
 
+  const toggleTheme = () => {
+    if (theme === "light") {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  };
+
+  const themeButton = () => {
+    if (location.pathname.includes("jitsi")) return null;
+    return (
+      <Icon
+        name={theme === "light" ? "dark-mode-switch" : "light-mode"}
+        size="lg"
+        color={theme === "highContrast" ? "#ffff00" : "#ffffff"}
+        classes="page__theme-button"
+        onClick={toggleTheme}
+      />
+    );
+  };
+
   return (
     <>
       <PasswordModal
@@ -524,6 +548,7 @@ export const Page = ({
         tutorialKeys={tutorialKeys}
         onClose={onTutorialClose}
       />
+      {themeButton()}
       {showEmergencyButton && (
         <CircleIconButton
           iconName="phone-emergency"

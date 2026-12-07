@@ -134,11 +134,12 @@
   }
 
   &__tutorial-sticky {
+    // Sits above the dark-mode button, which is a 3.2rem icon plus 1rem padding.
     --tutorial-fab-size: 5.2rem;
 
     position: fixed;
     z-index: $z_index_emergency_button;
-    bottom: 5vh;
+    bottom: calc(5vh + var(--tutorial-fab-size) + #{$spacing_1_6});
     left: $spacing_1_6;
     display: flex;
     flex-direction: column;
@@ -183,6 +184,34 @@
 
     .tutorial-video__question {
       font-size: 2.6rem;
+    }
+  }
+
+  &__theme-button {
+    bottom: 5vh;
+    position: fixed;
+    left: $spacing_1_6;
+    z-index: $z_index_emergency_button;
+    max-width: 10rem;
+    cursor: pointer;
+    background-color: rgba($color_purple_6a4ffb, 0.83);
+    opacity: 0.83;
+    padding: 1rem;
+    border-radius: 5rem;
+    transition: opacity 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    .theme-highContrast & {
+      background-color: #000000;
+      outline: 2px solid #ffff00;
+    }
+
+    @media screen and (min-width: $screen-md) {
+      left: $spacing_8_0;
     }
   }
 
