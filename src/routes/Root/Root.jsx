@@ -300,6 +300,7 @@ const LanguageLayout = () => {
 export default function Root() {
   const token = localStorage.getItem("token");
   const [loggedIn, setLoggedIn] = useState(!!token);
+  const [selectedCountry, setSelectedCountry] = useState(null);
 
   let language = localStorage.getItem("language");
   if (!language) {
@@ -380,6 +381,8 @@ export default function Root() {
     <RootContext.Provider
       value={{
         leaveConsultationFn,
+        selectedCountry,
+        setSelectedCountry,
       }}
     >
       {loggedIn && !hideIdleTimer && (
