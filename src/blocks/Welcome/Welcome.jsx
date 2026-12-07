@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCustomNavigate as useNavigate } from "#hooks";
+import { RootContext } from "#routes";
 
 import {
   Block,
@@ -41,6 +42,8 @@ export const Welcome = () => {
   const [searchParams] = useSearchParams();
   const nextPath = searchParams.get("next");
   const { theme, setIsInWelcome } = useContext(ThemeContext);
+  const { setSelectedCountry: setSelectedCountryContext } =
+    useContext(RootContext);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const IS_RO = localStorage.getItem("country") === "RO";
   const [selectedLanguage, setSelectedLanguage] = useState(null);
@@ -89,6 +92,15 @@ export const Welcome = () => {
       }, 2000);
     }
   }, [countries]);
+
+  useEffect(() => {
+    if (countries && selectedCountry) {
+      const countryObject = countries.find((x) => x.value === selectedCountry);
+      if (countryObject) {
+        setSelectedCountryContext(countryObject);
+      }
+    }
+  }, [countries, selectedCountry]);
 
   const fetchLanguages = async () => {
     const res = await languageSvc.getActiveLanguages();

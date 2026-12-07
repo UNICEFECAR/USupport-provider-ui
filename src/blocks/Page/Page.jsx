@@ -30,6 +30,7 @@ import {
 } from "#hooks";
 import classNames from "classnames";
 
+import { RootContext } from "#routes";
 import { NotificationMenu } from "./NotificationMenu";
 import { TutorialSticky } from "./TutorialSticky";
 
@@ -87,13 +88,14 @@ export const Page = ({
       ? { value: localStorageLanguage.toUpperCase() }
       : { value: "EN" },
   );
-  const [selectedCountry, setSelectedCountry] = useState();
+  const { selectedCountry, setSelectedCountry } = useContext(RootContext);
 
   useEventListener("countryChanged", () => {
-    const country = localStorage.getItem("country");
-    if (country) {
-      setSelectedCountry(country);
-    }
+    const countryCode = localStorage.getItem("country");
+    const countries = queryClient.getQueryData(["countries"]);
+    setSelectedCountry(
+      countries?.find((country) => country.value === countryCode) ?? null,
+    );
   });
 
   const handleCountrySelection = (countries) => {
