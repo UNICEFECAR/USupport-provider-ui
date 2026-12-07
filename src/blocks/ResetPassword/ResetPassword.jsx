@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCustomNavigate as useNavigate, useError } from "#hooks";
 import {
@@ -9,9 +9,13 @@ import {
   NewButton,
   Error,
 } from "@USupport-components-library/src";
-import { logoVerticalSvg } from "@USupport-components-library/assets";
+import {
+  logoVerticalSvg,
+  logoVerticalDarkSvg,
+  logoVerticalRomaniaPng,
+} from "@USupport-components-library/assets";
 import { userSvc } from "@USupport-components-library/services";
-import { validate } from "@USupport-components-library/utils";
+import { ThemeContext, validate } from "@USupport-components-library/utils";
 import Joi from "joi";
 
 const WEBSITE_URL = `${import.meta.env.VITE_WEBSITE_URL}`;
@@ -29,6 +33,8 @@ export const ResetPassword = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("blocks", { keyPrefix: "reset-password" });
   const { t: tLogin } = useTranslation("blocks", { keyPrefix: "login" });
+  const { theme } = useContext(ThemeContext);
+  const IS_RO = localStorage.getItem("country") === "RO";
 
   const [isLoading, setIsLoading] = useState(false);
   const [password, setPassword] = useState("");
@@ -99,7 +105,13 @@ export const ResetPassword = () => {
             {tLogin("heading")}
           </h2>
           <img
-            src={logoVerticalSvg}
+            src={
+              IS_RO
+                ? logoVerticalRomaniaPng
+                : theme !== "light"
+                  ? logoVerticalDarkSvg
+                  : logoVerticalSvg
+            }
             alt="Logo"
             className="reset-password__grid__logo-item__logo"
           />

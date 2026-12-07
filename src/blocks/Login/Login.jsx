@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Block,
@@ -10,7 +10,12 @@ import {
   Button,
   NewButton,
 } from "@USupport-components-library/src";
-import { logoVerticalSvg } from "@USupport-components-library/assets";
+import {
+  logoVerticalSvg,
+  logoVerticalDarkSvg,
+  logoVerticalRomaniaPng,
+} from "@USupport-components-library/assets";
+import { ThemeContext } from "@USupport-components-library/utils";
 
 import "./login.scss";
 
@@ -30,6 +35,8 @@ export const Login = ({
   isLoading,
 }) => {
   const { t } = useTranslation("blocks", { keyPrefix: "login" });
+  const { theme } = useContext(ThemeContext);
+  const IS_RO = localStorage.getItem("country") === "RO";
 
   const handleChange = (field, value) => {
     const newData = { ...data };
@@ -45,7 +52,13 @@ export const Login = ({
         <GridItem md={8} lg={12} classes="login__grid__logo-item">
           <h2 className="login__grid__logo-item__heading">{t("heading")}</h2>
           <img
-            src={logoVerticalSvg}
+            src={
+              IS_RO
+                ? logoVerticalRomaniaPng
+                : theme !== "light"
+                  ? logoVerticalDarkSvg
+                  : logoVerticalSvg
+            }
             alt="Logo"
             className="login__grid__logo-item__logo"
           />
