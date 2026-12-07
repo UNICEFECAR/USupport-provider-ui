@@ -84,23 +84,16 @@ export const Welcome = () => {
     }
 
     // Make sure to get countries from query cache
-    // if they are not available on first try
+    // if they are not available on first try.
+    let timeoutId;
     if (!countries || !countries.length) {
-      setTimeout(() => {
-        const countries = queryClient.getQueryData(["countries"]);
-        setCountries(countries);
+      timeoutId = setTimeout(() => {
+        const cachedCountries = queryClient.getQueryData(["countries"]);
+        if (cachedCountries?.length) setCountries(cachedCountries);
       }, 2000);
     }
+    return () => clearTimeout(timeoutId);
   }, [countries]);
-
-  useEffect(() => {
-    if (countries && selectedCountry) {
-      const countryObject = countries.find((x) => x.value === selectedCountry);
-      if (countryObject) {
-        setSelectedCountryContext(countryObject);
-      }
-    }
-  }, [countries, selectedCountry]);
 
   const fetchLanguages = async () => {
     const res = await languageSvc.getActiveLanguages();
@@ -167,6 +160,7 @@ export const Welcome = () => {
       localStorage.setItem("country", country);
       localStorage.setItem("has_normal_slots", countryObject.hasNormalSlots);
       localStorage.setItem("has_30_min_slots", countryObject.has30MinSlots);
+      setSelectedCountryContext(countryObject);
     }
   };
 
@@ -185,6 +179,7 @@ export const Welcome = () => {
     localStorage.setItem("country_id", countryObject.countryID);
     localStorage.setItem("language", language);
     localStorage.setItem("currency_symbol", countryObject.currencySymbol);
+    setSelectedCountryContext(countryObject);
     window.dispatchEvent(new Event("countryChanged"));
     i18n.changeLanguage(language);
 

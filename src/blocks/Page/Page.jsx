@@ -1,4 +1,10 @@
-import React, { useState, useEffect, useCallback, useContext } from "react";
+import React, {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useCallback,
+  useContext,
+} from "react";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
@@ -27,6 +33,7 @@ import {
   useEventListener,
   useError,
   useCheckHasUnreadNotifications,
+  useGetIsUserGuidesActive,
 } from "#hooks";
 import classNames from "classnames";
 
@@ -83,19 +90,28 @@ export const Page = ({
 
   let localStorageCountry = localStorage.getItem("country");
   const localStorageLanguage = localStorage.getItem("language");
-  const [selectedLanguage, setSelectedLanguage] = useState(
-    localStorageLanguage
-      ? { value: localStorageLanguage.toUpperCase() }
-      : { value: "EN" },
-  );
+  const languageFromUrl = getLanguageFromUrl();
+  const resolvedLanguage = (
+    languageFromUrl ||
+    localStorageLanguage ||
+    "en"
+  ).toLowerCase();
+  const [selectedLanguage, setSelectedLanguage] = useState({
+    value: resolvedLanguage.toUpperCase(),
+  });
   const { selectedCountry, setSelectedCountry } = useContext(RootContext);
+
+  useLayoutEffect(() => {
+    if (i18n.language !== resolvedLanguage) {
+      i18n.changeLanguage(resolvedLanguage);
+    }
+  }, [i18n, resolvedLanguage]);
 
   useEventListener("countryChanged", () => {
     const countryCode = localStorage.getItem("country");
     const countries = queryClient.getQueryData(["countries"]);
-    setSelectedCountry(
-      countries?.find((country) => country.value === countryCode) ?? null,
-    );
+    const country = countries?.find((item) => item.value === countryCode);
+    if (country) setSelectedCountry(country);
   });
 
   const handleCountrySelection = (countries) => {
@@ -185,7 +201,7 @@ export const Page = ({
         localName: x.local_name,
         id: x.language_id,
       };
-      if (!localStorageLanguage || !languageFromUrl) {
+      if (!languageFromUrl && !localStorageLanguage) {
         localStorage.setItem("language", "en");
         i18n.changeLanguage("en");
         replaceLanguageInUrl("en");
@@ -194,28 +210,34 @@ export const Page = ({
     });
 
     const foundLanguageFromUrl = languages.find(
-      (x) => x.value === languageFromUrl,
+      (x) => x.value?.toLowerCase() === languageFromUrl?.toLowerCase(),
     );
     if (foundLanguageFromUrl) {
       localStorage.setItem("language", languageFromUrl);
       setSelectedLanguage(foundLanguageFromUrl);
-      i18n.changeLanguage(languageFromUrl);
+      if (i18n.language?.toLowerCase() !== languageFromUrl?.toLowerCase()) {
+        i18n.changeLanguage(languageFromUrl);
+      }
       replaceLanguageInUrl(languageFromUrl);
     }
 
     return languages;
   };
 
+  const countryCode =
+    typeof selectedCountry === "string"
+      ? selectedCountry
+      : selectedCountry?.value;
   const { data: countries } = useQuery(["countries"], fetchCountries, {
     staleTime: Infinity,
   });
   const { data: languages } = useQuery(
-    ["languages", selectedCountry],
+    ["languages", countryCode],
     fetchLanguages,
     {
       staleTime: Infinity,
       cacheTime: 1000 * 60 * 60 * 24, // Keep cached for 24 hours
-      enabled: !!selectedCountry,
+      enabled: !!countryCode,
     },
   );
 
@@ -255,7 +277,7 @@ export const Page = ({
       : providerData.nickname || providerData.name || ""
     : "";
 
-  const isUserGuidesActive = selectedCountry?.userGuidesActive === true;
+  const isUserGuidesActive = useGetIsUserGuidesActive();
   const canReplayGuide =
     isNavbarShown === true && isLoggedIn === true && isUserGuidesActive;
   const pages = [

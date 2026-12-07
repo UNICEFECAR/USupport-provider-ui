@@ -37,7 +37,11 @@ export const ScheduleDashboard = () => {
   const dashboardRef = useRef(null);
   const isAuthenticated = useIsLoggedIn() === true;
   const [providerQuery] = useGetProviderData();
-  const providerId = providerQuery.data?.providerDetailId;
+  const loadedProviderId = providerQuery.data?.providerDetailId || "";
+  const providerIdRef = useRef(loadedProviderId);
+  if (loadedProviderId) providerIdRef.current = loadedProviderId;
+
+  const providerId = loadedProviderId || providerIdRef.current;
   const isUserGuidesActive = useGetIsUserGuidesActive();
   const isReplayRequested = location.state?.replayIntroGuide === true;
   const { initialGuide, closeInitialGuide } = useInitialGuide({

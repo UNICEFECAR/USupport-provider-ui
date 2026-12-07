@@ -69,18 +69,21 @@ export const useInitialGuide = ({
   const [activeInitialGuide, setActiveInitialGuide] = useState(null);
 
   useEffect(() => {
-    if (!shouldLoadInitialGuide || activeInitialGuide?.providerId === providerId) {
-      return;
-    }
+    if (!shouldLoadInitialGuide) return;
+    if (activeInitialGuide?.providerId === providerId) return;
 
-    rememberGuide(providerId);
     setActiveInitialGuide({ providerId, language });
   }, [shouldLoadInitialGuide, providerId, language, activeInitialGuide]);
 
-  const isActiveInitialGuide = activeInitialGuide?.providerId === providerId;
+  const isActiveInitialGuide =
+    Boolean(activeInitialGuide) &&
+    (!providerId || activeInitialGuide.providerId === providerId);
+  const guideLanguage = isActiveInitialGuide
+    ? activeInitialGuide.language
+    : language;
   const videoUrl = useGetGuideVideo(
     INITIAL_GUIDE_KEY,
-    language,
+    guideLanguage,
     shouldLoadInitialGuide || canReplay || isActiveInitialGuide,
   );
 
@@ -90,6 +93,10 @@ export const useInitialGuide = ({
       : isActiveInitialGuide
         ? { ...activeInitialGuide, url: videoUrl }
         : null,
-    closeInitialGuide: () => setActiveInitialGuide(null),
+    closeInitialGuide: () => {
+      const seenId = activeInitialGuide?.providerId || providerId;
+      if (seenId) rememberGuide(seenId);
+      setActiveInitialGuide(null);
+    },
   };
 };
